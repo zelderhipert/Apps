@@ -6,7 +6,8 @@ const domains=[
  ["Magos","www.magosdacosta.com.br","621302"],
  ["Vila Geek Vila Velha","www.vilageekgames.com.br","49834"],
  ["Black Game House","www.blackgamehouse.com.br","611044"],
- ["Fênix Geek House (Nova Venécia)","www.fenixhousetcg.com.br","45754"]
+ ["Fênix Geek House (Nova Venécia)","www.fenixhousetcg.com.br","45754"],
+ ["Armageddon Card Shop","www.armageddoncardshop.com","7500"]
 ];
 for(const [name,domain,id] of domains){
  test("Busca por carta no domínio correto da loja: "+name,()=>{
@@ -34,6 +35,7 @@ test("ID incompatível e loja desconhecida não geram destino",()=>{
  assert.equal(S.build({store:"Taberna Geek",card:"Talisman of Dominance",storeId:"49834"}),null);
  assert.equal(S.build({store:"Outros",card:"Talisman of Dominance",storeId:"41369"}),null);
  assert.equal(S.build({store:"Vila Geek",card:""}),null);
+ assert.equal(S.build({store:"Armageddon Card Shop",card:"Sol Ring",storeId:"41369"}),null);
 });
 test("Página de carta da LigaMagic não é Compra por Lista",()=>{
  const u=new URL(S.cardPage("Culling the Weak"));
