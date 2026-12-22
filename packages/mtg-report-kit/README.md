@@ -8,6 +8,8 @@ O kit **não contém dados pessoais nem lógica da LigaMagic**. Cada app impleme
 
 Dados locais: `~/MTGverse/outputs/<nome-da-skill>/latest`. Apps pedem permissão via seletor de arquivos/pasta no navegador; não há acesso silencioso ao disco.
 
+`readFiles` aceita `oportunidades.csv` e o nome legado `oportunidades_es.csv`, normalizando ambos para a chave `oportunidades.csv`. Se ambos forem selecionados, usa somente o arquivo canônico (não mescla relatórios).
+
 Teste: `node --test test/report-kit.test.cjs`.
 
 ## Imagens de cartas (Scryfall)
@@ -24,9 +26,9 @@ Teste automatizado: `node --test test/scryfall-images.test.cjs`.
 
 `store-links.js` disponibiliza:
 
-- `MTGStoreLinks.build({store,card,storeId})` — busca a carta no site próprio da loja, com domínio e ID dos cinco vendedores confirmados; retorna `{url,label,hostVerified,storeId}` ou `null` se não corresponder ao cadastro.
+- `MTGStoreLinks.build({store,card,storeId})` — busca a carta no site próprio da loja, com domínio e ID dos vendedores cadastrados; retorna `{url,label,hostVerified,storeId}` ou `null` se não corresponder ao cadastro.
 - `MTGStoreLinks.cardPage(name)` — abre `https://www.ligamagic.com.br/?view=cards%2Fcard&card=...`, página de carta, não carrinho ou Compra por Lista.
 
-Magos `621302` / `www.magosdacosta.com.br`; Taberna `41369` / `www.tabernageek.com.br`; Vila Geek `49834` / `www.vilageekgames.com.br`; Black Game House `611044` / `www.blackgamehouse.com.br`; Fênix `45754` / `www.fenixhousetcg.com.br`. Os domínios próprios foram informados pelo usuário. A loja exata é validada para não fabricar links para IDs divergentes.
+Magos `621302` / `www.magosdacosta.com.br`; Taberna `41369` / `www.tabernageek.com.br`; Vila Geek `49834` / `www.vilageekgames.com.br`; Black Game House `611044` / `www.blackgamehouse.com.br`; Fênix `45754` / `www.fenixhousetcg.com.br`; Armageddon Card Shop `7500` / `www.armageddoncardshop.com` (ID identificado no cadastro público SAMV). Os domínios próprios foram informados pelo usuário. A loja exata é validada para não fabricar links para IDs divergentes.
 
 As URLs são apenas buscas por nome, não itens de compra de impressão/condição específicas. O módulo não envia requisições, apenas gera links. Testes: `node --test test/store-links.test.cjs`.
