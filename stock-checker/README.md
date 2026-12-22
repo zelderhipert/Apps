@@ -6,13 +6,13 @@ Painel interativo para os outputs da skill privada `mtg-stock-checker`.
 
 Acesse `stock-checker/index.html` a partir da pasta `Apps` ou, se GitHub Pages estiver ativo, `https://zelderhipert.github.io/Apps/stock-checker/`.
 
-Clique **Abrir pasta de resultados** e escolha `%USERPROFILE%\\MTGverse\\outputs\\stock-checker\\latest` no Windows (ou `~/MTGverse/outputs/stock-checker/latest` no macOS/Linux). Também é possível usar **Selecionar arquivos** e escolher `oportunidades_es.csv`, `resumo_lojas.csv`, `pendencias.csv` e `diagnostics.json`. Somente `oportunidades_es.csv` é obrigatório.
+Clique **Abrir pasta de resultados** e escolha `%USERPROFILE%\\MTGverse\\outputs\\stock-checker\\latest` no Windows (ou `~/MTGverse/outputs/stock-checker/latest` no macOS/Linux). Também é possível usar **Selecionar arquivos** e escolher `oportunidades.csv`, `resumo_lojas.csv`, `pendencias.csv` e `diagnostics.json`. Somente `oportunidades.csv` é obrigatório; o nome legado `oportunidades_es.csv` também é aceito. Se ambos existirem na mesma seleção, o novo nome prevalece e não há mescla.
 
 A seleção manual é necessária: uma página web não pode abrir arquivos arbitrários do disco sem permissão. Não há login, backend, upload, servidor, CDN, telemetria ou leitura automática de GitHub privado. Os dados ficam em memória na aba e não são salvos em localStorage.
 
 ## Recursos
 
-- KPIs, filtros por loja/Want/Maybeboard, pesquisa de carta/deck, ordenação e comparação expandível;
+- KPIs, filtros dinâmicos conforme as lojas do relatório (ES, Armageddon, expandido ou personalizado), Want/Maybeboard, pesquisa de carta/deck, ordenação e comparação expandível;
 - diferença monetária e percentual em colunas separadas (e recálculo compatível com CSVs V3 anteriores);
 - agrupamento por carta, mantendo múltiplas impressões/ofertas e vínculos com decks;
 - resumo por loja, pendências, diagnósticos, links HTTPS seguros para LigaMagic;
@@ -41,7 +41,7 @@ A camada `packages/mtg-report-kit/scryfall-images.js` faz lookup gradual (máxim
 
 **Créditos e direitos:** imagens obtidas via Scryfall. A arte das cartas pertence à Wizards of the Coast e/ou respectivos titulares. Projeto não oficial e não endossado. Utilizamos a carta completa em vez de `art_crop`, preservando os créditos na moldura.
 
-## Consultas da carta nas cinco lojas e na LigaMagic
+## Consultas da carta nas lojas cadastradas e na LigaMagic
 
 A interface mostra **Buscar na loja**, abrindo uma busca nominal no site próprio da loja, e **Carta na Liga**, abrindo a página individual da carta na LigaMagic (`view=cards/card&card=...`). Nenhum desses links abre a Compra por Lista ou adiciona itens ao carrinho. A URL específica da carta foi confirmada em exemplos públicos, mas a navegação real ainda depende do site.
 
@@ -54,6 +54,7 @@ Domínios e IDs informados/validados:
 | Vila Geek | `www.vilageekgames.com.br` | 49834 |
 | Black Game House | `www.blackgamehouse.com.br` | 611044 |
 | Fênix Geek House | `www.fenixhousetcg.com.br` | 45754 |
+| Armageddon Card Shop | `www.armageddoncardshop.com` | 7500 (cadastro público SAMV) |
 
 A busca de estoque preserva os parâmetros fornecidos pelo usuário: `?view=ecom/itens&page=1&id=<ID>&comdesconto=&busca=<carta>&txt_filtro_multiestoque=&txt_order=1&txt_limit=30&txt_estoque=1&btFiltrar=Filtrar`. Todos os valores são codificados com `URLSearchParams`.
 
