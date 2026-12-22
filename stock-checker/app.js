@@ -90,7 +90,8 @@ function kpis(){
  $("kpis").innerHTML=all.map(([v,l,n])=>'<div class="stat"><b>'+h(v)+'</b><span>'+h(l)+'</span><small>'+h(n)+'</small></div>').join("");
  const dates=offers.map(o=>o.checked).filter(Boolean);
  $("reportDate").textContent=dates.length?dateStr(dates.sort().at(-1)):"Sem data";
- $("reportTitle").textContent="Visão geral";
+ const scopeLabels={es:"Espírito Santo",armageddon:"Armageddon",expandido:"ES + Armageddon",personalizado:"Lojas selecionadas"};
+ $("reportTitle").textContent="Visão geral"+(Object.hasOwn(scopeLabels,diag.store_scope)?" · "+scopeLabels[diag.store_scope]:"");
 }
 function printTags(arr,key){
  return [...new Set(arr.map(x=>x[key]).filter(Boolean))].sort().map(t=>'<span class="badge '+(t==="Want"?"wanted":t==="Maybeboard"?"maybe":"")+'">'+h(t)+'</span>').join(" ");
@@ -166,7 +167,7 @@ function storeSummary(){
 }
 function renderStores(){
  const stores=storeSummary().sort((a,b)=>b.cards-a.cards);
- if(!stores.length){$("storeResults").innerHTML='<p class="empty">Sem dados de lojas. Importe oportunidades_es.csv.</p>';return;}
+ if(!stores.length){$("storeResults").innerHTML='<p class="empty">Sem dados de lojas. Importe oportunidades.csv.</p>';return;}
  const max=Math.max(1,...stores.map(x=>x.cards));
  $("storeResults").innerHTML='<div class="storeGrid">'+stores.map(s=>'<article class="storeCard"><h3>'+h(s.name)+'</h3>'+
   '<div class="twostat"><div><b>'+formatInt(s.cards)+'</b><span> cartas únicas</span></div><div><b>'+formatInt(s.offers)+'</b><span> ofertas</span></div></div>'+
@@ -197,14 +198,14 @@ async function importFiles(fileList){
  const status=$("importStatus");status.textContent="Lendo arquivos locais...";
  try{
   const files=await K.readFiles(fileList);
-  if(!files["oportunidades_es.csv"])throw new Error("Selecione oportunidades_es.csv; ele é obrigatório.");
-  const first=files["oportunidades_es.csv"][0];
+  if(!files["oportunidades.csv"])throw new Error("Selecione oportunidades.csv (ou o legado oportunidades_es.csv); ele é obrigatório.");
+  const first=files["oportunidades.csv"][0];
   if(first&&!["carta","preco_loja","loja"].every(k=>Object.hasOwn(first,k)))throw new Error("CSV incompatível: faltam as colunas carta, preco_loja ou loja. Confira se escolheu a exportação do Stock Checker.");
-  const offers=files["oportunidades_es.csv"].map(parseOffer).filter(x=>x.name&&x.store&&x.price!==null);
-  if(!offers.length&&files["oportunidades_es.csv"].length)throw new Error("Nenhuma oferta com carta, loja e preço válido.");
+  const offers=files["oportunidades.csv"].map(parseOffer).filter(x=>x.name&&x.store&&x.price!==null);
+  if(!offers.length&&files["oportunidades.csv"].length)throw new Error("Nenhuma oferta com carta, loja e preço válido.");
   const diag=files["diagnostics.json"]||null;
   if(diag&&diag.schema!=="mtg-stock-checker/v3")throw new Error("diagnostics.json incompatível com Stock Checker V3.");
-  data={raw:files["oportunidades_es.csv"],offers,stores:files["resumo_lojas.csv"]||[],pending:files["pendencias.csv"]||[],diagnostics:diag};
+  data={raw:files["oportunidades.csv"],offers,stores:files["resumo_lojas.csv"]||[],pending:files["pendencias.csv"]||[],diagnostics:diag};
   setOptions();state={search:"",store:"",origin:"",sort:"name"};
   $("searchInput").value="";$("storeFilter").value="";$("originFilter").value="";$("sortFilter").value="name";
   $("dashboard").hidden=false;$("importSection").classList.add("compact");
