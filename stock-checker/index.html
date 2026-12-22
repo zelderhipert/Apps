@@ -11,13 +11,13 @@
     <div class="topright"><span class="localTag"><span class="pulse"></span> DADOS LOCAIS</span><a class="subtlelink" href="https://github.com/zelderhipert/Apps/tree/main/stock-checker" target="_blank" rel="noopener noreferrer">Código ↗</a></div>
   </header>
   <main>
-    <div class="hero"><div><div class="eyebrow">MARKET INTELLIGENCE / COMMANDER</div><h1>Suas cartas.<br><em>Suas oportunidades.</em></h1><p>Ofertas reais das cinco lojas monitoradas, cruzadas com a Want e Maybeboard dos seus decks.</p></div><div class="heroGlyph" aria-hidden="true">✦</div></div>
+    <div class="hero"><div><div class="eyebrow">MARKET INTELLIGENCE / COMMANDER</div><h1>Suas cartas.<br><em>Suas oportunidades.</em></h1><p>Ofertas reais das lojas selecionadas, cruzadas com a Want e Maybeboard dos seus decks.</p></div><div class="heroGlyph" aria-hidden="true">✦</div></div>
     <section id="importSection" class="import-card" aria-labelledby="importHeading">
       <div class="importIcon">↥</div>
       <div class="importBody"><h2 id="importHeading">Carregar um relatório local</h2><p>Abra a pasta <code>MTGverse/outputs/stock-checker/latest</code> ou selecione os arquivos gerados pela skill. Os relatórios ficam locais; imagens consultam somente o nome e a edição no Scryfall.</p>
       <div class="actions"><label class="primary" for="folderInput">Abrir pasta de resultados</label><label class="secondary" for="filesInput">Selecionar arquivos</label>
       <input id="folderInput" type="file" webkitdirectory multiple hidden><input id="filesInput" type="file" accept=".csv,.json" multiple hidden></div>
-      <p id="importStatus" class="subnote" role="status">Arquivos reconhecidos: oportunidades_es.csv, resumo_lojas.csv, pendencias.csv e diagnostics.json.</p></div>
+      <p id="importStatus" class="subnote" role="status">Arquivos reconhecidos: oportunidades.csv (ou oportunidades_es.csv), resumo_lojas.csv, pendencias.csv e diagnostics.json.</p></div>
     </section>
     <section id="dashboard" hidden>
       <div class="sectionHead"><div><span class="sectionKicker">ÚLTIMA CAPTURA</span><h2 id="reportTitle">Visão geral</h2></div><div class="rightTools"><span id="reportDate" class="dateTag"></span><button id="replaceBtn" class="smallBtn" type="button">Trocar arquivos</button></div></div>
@@ -55,9 +55,9 @@
  <p id="artMeta"></p>
  <div class="artDialogBottom"><button id="artPrev" class="smallBtn" type="button" hidden>← Outra face</button><span id="artFaceLabel"></span><button id="artNext" class="smallBtn" type="button" hidden>Outra face →</button><a id="artSource" target="_blank" rel="noopener noreferrer">Abrir no Scryfall ↗</a></div>
 </dialog>
-<script src="../packages/mtg-report-kit/report-kit.js?v=20261027b"></script>
+<script src="../packages/mtg-report-kit/report-kit.js?v=20261222a"></script>
 <script src="../packages/mtg-report-kit/scryfall-images.js?v=20261028c"></script>
-<script src="../packages/mtg-report-kit/store-links.js?v=20261028c"></script>
-<script src="app.js?v=20261028f"></script>
+<script src="../packages/mtg-report-kit/store-links.js?v=20261222a"></script>
+<script src="app.js?v=20261222a"></script>
 <script src="art-ui.js?v=20261028a"></script>
 </body></html>
