@@ -16,8 +16,9 @@ const STORES={
  "vila geek vila velha":{id:"49834",host:"www.vilageekgames.com.br"},
  "black game house":{id:"611044",host:"www.blackgamehouse.com.br"},
  "fenix geek house":{id:"45754",host:"www.fenixhousetcg.com.br"},
- "fenix geek house (nova venecia)":{id:"45754",host:"www.fenixhousetcg.com.br"}
- // All five storefront domains were supplied by the user.
+ "fenix geek house (nova venecia)":{id:"45754",host:"www.fenixhousetcg.com.br"},
+ "armageddon card shop":{id:"7500",host:"www.armageddoncardshop.com"}
+ // Domains supplied by the user; Armageddon ID corroborated in the public SAMV seed.
 };
 function safeName(value){const s=String(value||"").trim();return s&&s.length<=250?s:null;}
 function build({store,card,storeId}={}){
