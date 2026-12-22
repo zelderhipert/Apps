@@ -13,3 +13,31 @@ test("escapar conteúdo remoto e restringir links",()=>{
  assert.equal(K.safeURL('https://www.ligamagic.com.br/?view=cards/lista'),'https://www.ligamagic.com.br/?view=cards/lista');
 });
 test("valores ausentes e negativos",()=>{assert.equal(K.numberBR(''),null);assert.equal(K.numberBR('-97,05'),-97.05);assert.equal(K.numberBR('R$ 1.234,56'),1234.56);});
+function mockFile(name,content){
+ return {name,size:content.length,text:async()=>content};
+}
+const newCSV="carta;preco_loja;loja\nSol Ring;5,00;Armageddon Card Shop\n";
+const oldCSV="carta;preco_loja;loja\nSol Ring;9,00;Taberna Geek\n";
+test("oportunidades.csv funciona sem o nome legado",async()=>{
+ const files=await K.readFiles([mockFile("oportunidades.csv",newCSV)]);
+ assert.deepEqual(Object.keys(files),["oportunidades.csv"]);
+ assert.equal(files["oportunidades.csv"][0].loja,"Armageddon Card Shop");
+});
+test("oportunidades_es.csv legado recebe chave canônica",async()=>{
+ const files=await K.readFiles([mockFile("OPORTUNIDADES_ES.CSV",oldCSV)]);
+ assert.deepEqual(Object.keys(files),["oportunidades.csv"]);
+ assert.equal(files["oportunidades.csv"][0].loja,"Taberna Geek");
+});
+test("quando ambos existem, o canônico prevalece sem mesclar",async()=>{
+ for(const list of [[mockFile("oportunidades_es.csv",oldCSV),mockFile("oportunidades.csv",newCSV)],
+                    [mockFile("oportunidades.csv",newCSV),mockFile("oportunidades_es.csv",oldCSV)]]){
+  const files=await K.readFiles(list);
+  assert.equal(files["oportunidades.csv"].length,1);
+  assert.equal(files["oportunidades.csv"][0].loja,"Armageddon Card Shop");
+ }
+ const empty=await K.readFiles([mockFile("oportunidades_es.csv",oldCSV),mockFile("oportunidades.csv","carta;preco_loja;loja\n")]);
+ assert.deepEqual(empty["oportunidades.csv"],[]);
+});
+test("arquivos canônicos duplicados continuam sendo rejeitados",async()=>{
+ await assert.rejects(async()=>K.readFiles([mockFile("oportunidades.csv",newCSV),mockFile("OPORTUNIDADES.CSV",oldCSV)]),/duplicados/);
+});
